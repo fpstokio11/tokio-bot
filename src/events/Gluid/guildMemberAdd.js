@@ -56,4 +56,4 @@ client.on(Events.GuildMemberAdd, async (member) => {
 });
 
 // Token del bot
-client.login("MTQyNzgyNDAzNTA4OTA4ODYxNA.GRjVk8.CzyS0kBtlx6VSThFrR5TGhvn9GomWK6v8Z29ao");
+client.login(process.env.DISCORD_TOKEN);

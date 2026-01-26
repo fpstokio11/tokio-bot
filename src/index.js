@@ -1,8 +1,9 @@
+require('dotenv').config(); // 👈 CARGA VARIABLES DE ENTORNO
+
 const { Client, GatewayIntentBits, Partials, Collection } = require('discord.js');
-const config = require('./config.json');
 const { cargarEvents } = require('./Handlers/EventHandler');
 const { cargarCommands } = require('./Handlers/commandHandler');
-const connectDB = require('./Database/connect'); // 🔹 Importamos la función de conexión
+const connectDB = require('./Database/connect');
 
 const client = new Client({
     intents: [
@@ -21,21 +22,19 @@ const client = new Client({
 client.setMaxListeners(0);
 client.commands = new Collection();
 
-console.log('TOKEN:', config.tokenBot);
-
 (async () => {
     try {
-        // 🔹 Conectamos a la base de datos ANTES de iniciar el bot
-        await connectDB(config.databaseURL);
+        // 🔹 Conectar a MongoDB usando variable de entorno
+        await connectDB(process.env.DATABASE_URL);
 
-        // 🔹 Iniciamos sesión en Discord
-        await client.login(config.tokenBot);
+        // 🔹 Login del bot con variable de entorno
+        await client.login(process.env.DISCORD_TOKEN);
 
-        // 🔹 Cargamos eventos y comandos
+        // 🔹 Cargar eventos y comandos
         await cargarEvents(client);
         await cargarCommands(client);
 
-        console.log(`✅ ${client.user?.username || 'Bot'} iniciado correctamente.`);
+        console.log(`✅ ${client.user.username} iniciado correctamente.`);
     } catch (err) {
         console.error('❌ Error al iniciar el bot:', err);
     }
